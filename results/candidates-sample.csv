@@ -1,5 +1,5 @@
 Email,Name,Company,Role,Enrolled At,Quiz Score,Quiz Passed,Practical Score,Practical Result,Certified,Certified At,Days To Certify,Quiz Attempts
-partner1@example.com,Anca-Ruxandra Vircolici,Teast10,Forward Deployed Engineer,2026-12-23T02:29:03.786+01:00,100,Yes,5,Pass,Yes,2026-12-23T00:22:46.836+01:00,0,1
-partner1@example.com,Anca-Ruxandra Vircolici,test4,Forward Deployed Engineer,2026-12-23T02:34:54.830+01:00,100,Yes,5,Pass,Yes,2026-12-23T02:39:44.061+01:00,0,2
+partner1@example.com,Anca Test1,Teast10,Forward Deployed Engineer,2026-12-23T02:29:03.786+01:00,100,Yes,5,Pass,Yes,2026-12-23T00:22:46.836+01:00,0,1
+partner1@example.com,Anca Test2,test4,Forward Deployed Engineer,2026-12-23T02:34:54.830+01:00,100,Yes,5,Pass,Yes,2026-12-23T02:39:44.061+01:00,0,2
 partner2@example.com,,,,,40,No,,,,,,2
-partner5@example.com,Anca Vircolici,Test3,Forward Deployed Engineer,2026-12-23T12:04:34.391+01:00,20,No,,,,,,3
+partner5@example.com,Anca Test5,Test3,Forward Deployed Engineer,2026-12-23T12:04:34.391+01:00,20,No,,,,,,3
