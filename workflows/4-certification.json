@@ -1,0 +1,466 @@
+{
+  "name": "Partner Cert – 4 Certification",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "email"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "06a29653-9415-4c48-ac29-eac261a37a0a",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo",
+          "mode": "list",
+          "cachedResultName": "Partner Certification",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Candidates",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ce470764-c52a-4b6a-82a4-b695afcb3861",
+      "name": "Get candidate",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b58f7510-a35d-45a0-b646-2a1ea423ef3e",
+              "leftValue": "={{ $json['Quiz Passed'] }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "fb84c777-18db-458e-abae-c0094d475bb4",
+              "leftValue": "={{ $json['Practical Result'] }}",
+              "rightValue": "Pass",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "fa6e600f-5a4a-4c36-aedf-ad247fa018c0",
+              "leftValue": "={{ $json.Certified }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "df1491b8-c985-4722-bcb5-75f10e50ff35",
+      "name": "Both passed?"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo",
+          "mode": "list",
+          "cachedResultName": "Partner Certification",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Candidates",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "Certified": "Yes",
+            "Certified At": "={{ $now.toISO() }}",
+            "Days To Certify": "={{ Math.max(0, Math.round($now.diff(DateTime.fromISO($json['Enrolled At']), 'days').days)) }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Enrolled At",
+              "displayName": "Enrolled At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quiz Score",
+              "displayName": "Quiz Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quiz Passed",
+              "displayName": "Quiz Passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Practical Score",
+              "displayName": "Practical Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Practical Result",
+              "displayName": "Practical Result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Certified",
+              "displayName": "Certified",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Certified At",
+              "displayName": "Certified At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Days To Certify",
+              "displayName": "Days To Certify",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "efd7aaf1-cc86-48f5-b8ce-9e937bb6f14c",
+      "name": "Mark certified",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('When Executed by Another Workflow').item.json.email }}",
+        "subject": "You are n8n partner certified!",
+        "emailType": "text",
+        "message": "=Hi {{ $('Get candidate').item.json.Name }},  \n\nCongratulations! You have passed both the quiz and the practical exercise, and you are now an n8n certified partner.  \n\nCertified on: {{ $now.toFormat('dd LLLL yyyy') }}  \n\nThank you for the time and effort you put into the program. We look forward to building great automations with you.  \n\nBest regards, \nn8n Partner Enablement",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "aabfba88-38f7-45a2-bb5b-bf47a21a1c67",
+      "name": "Send certificate",
+      "webhookId": "5dad041c-f868-4d07-bbdd-aed2a6e5c10a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ESxPrDFEOXVMuaWw",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9146375f-779c-4ab1-94cb-44b982359dd9",
+              "leftValue": "={{ $json.Certified }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        96
+      ],
+      "id": "2c311588-ec48-4684-8c84-4ab0b6de6384",
+      "name": "Already certified?"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('When Executed by Another Workflow').item.json.email }}",
+        "subject": "Your n8n partner certification: not completed yet",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Name || 'there' }},\n\nYou have not completed the n8n partner certification yet. \n\nHere is where you stand:  \n\nQuiz: {{ $json['Quiz Passed'] === 'Yes' ? 'Passed' : (Number($json['Quiz Attempts'] || 0) >= 3 ? 'No attempts left. Please contact the Partner Enablement team.' : 'Not passed yet. Take it here: ' + $vars.QUIZ_LINK) }}\nPractical exercise: {{ $json['Practical Result'] === 'Pass' ? 'Passed' : (Number($json['Quiz Attempts'] || 0) >= 3 && $json['Quiz Passed'] !== 'Yes' ? 'On hold until you speak with the Partner Enablement team.' : 'Not passed yet. Submit it here: ' + $vars.PRACTICAL_LINK) }}\n\nOnce you pass both, your certificate will be sent automatically.  \n\nBest regards, \nn8n Partner Enablement",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        192
+      ],
+      "id": "2cbd4776-e6f5-46a5-a651-5a92604f18c0",
+      "name": "Send not certified yet",
+      "webhookId": "74c3788e-adbb-4682-a55e-5738175fc950",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ESxPrDFEOXVMuaWw",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Certification (sub-workflow)\nCalled by the quiz and practical workflows. Certifies only if both are passed and the partner is not already certified (no duplicate certificates). Otherwise sends a status email with what is still missing.",
+        "height": 112,
+        "width": 848,
+        "color": "#1A0D59"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        48,
+        -256
+      ],
+      "id": "4e963ce4-2912-4cb7-a93f-7faffa6d3f3e",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "email": "anca.rv1997@gmail.com"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get candidate": {
+      "main": [
+        [
+          {
+            "node": "Both passed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Both passed?": {
+      "main": [
+        [
+          {
+            "node": "Mark certified",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Already certified?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark certified": {
+      "main": [
+        [
+          {
+            "node": "Send certificate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already certified?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Send not certified yet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "txMchIDNnCch999j",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timeSavedPerExecution": 5
+  },
+  "versionId": "7f0496d0-7558-487a-beab-970fdb808f15",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f55e9a439dd547a90a4557175dda27cb4298efd93bdeb288df28061c85398992"
+  },
+  "nodeGroups": [],
+  "id": "lYeKfHTdGn6feOrZ",
+  "tags": []
+}

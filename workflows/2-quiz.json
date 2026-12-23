@@ -1,0 +1,822 @@
+{
+  "name": "Partner Cert – 2 Quiz",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "n8n Partner Certification – Scenario Quiz",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Q1. A customer’s workflow fails silently at night. What do you set up first?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "A) Add more nodes"
+                  },
+                  {
+                    "option": "B) An Error Trigger workflow that notifies the owner"
+                  },
+                  {
+                    "option": "C) Run it manually every morning"
+                  },
+                  {
+                    "option": "D) Increase the schedule interval"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Q2. A partner hardcodes an API key in a Code node. What do you advise?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "A) It is fine if the workflow is private"
+                  },
+                  {
+                    "option": " B) Put it in a Sticky Note"
+                  },
+                  {
+                    "option": "C) Encode it in base64"
+                  },
+                  {
+                    "option": "D) Store it as a Credential and reference it"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Q3. A customer must process 10,000 sheet rows without hitting API rate limits. What do you build?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "A) Loop Over Items in batches with a Wait node"
+                  },
+                  {
+                    "option": "B) One HTTP call with all rows"
+                  },
+                  {
+                    "option": "C) Duplicate the workflow"
+                  },
+                  {
+                    "option": "D) Use a Manual Trigger"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Q4. An AI step sometimes returns wrong categories. What do you do before go-live?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "A) Ship it and fix later"
+                  },
+                  {
+                    "option": "B) Only switch to a bigger model"
+                  },
+                  {
+                    "option": "C) Add clear definitions, lower the temperature and send low-confidence results to human review"
+                  },
+                  {
+                    "option": "D) Remove the AI step"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Q5. A customer wants the same classification logic in 5 workflows. What do you recommend?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "A) Copy the nodes into each workflow"
+                  },
+                  {
+                    "option": "B) A sub-workflow called with Execute Workflow"
+                  },
+                  {
+                    "option": "C) One giant workflow"
+                  },
+                  {
+                    "option": "D) A webhook that calls itself"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7b5a998c-a367-4f53-8ae6-df361dde86a3",
+      "name": "Quiz form",
+      "webhookId": "c2278f6f-74b3-4d79-a889-8b6144ee0b62"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Raspunsurile corecte\nconst key = { Q1: 'B', Q2: 'D', Q3: 'A', Q4: 'C', Q5: 'B' };\n\nconst answers = $('Quiz form').first().json;\nconst result = { Email: answers.Email, 'Submitted At': new Date().toISOString() };\nlet correct = 0;\n\nfor (const q of Object.keys(key)) {\n  // gaseste campul care incepe cu \"Q1.\", \"Q2.\" etc.\n  const field = Object.keys(answers).find(k => k.startsWith(q + '.'));\n  const chosen = String(answers[field] || '').trim().charAt(0);\n  const ok = chosen === key[q] ? 1 : 0;\n  result[q] = ok;\n  correct += ok;\n}\n\nresult.Score = Math.round((correct / 5) * 100);\nresult.Passed = result.Score >= 80 ? 'Yes' : 'No';\n\nreturn [{ json: result }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ],
+      "id": "fc52ae70-4c9e-4d5c-ac67-8635698c81db",
+      "name": "Score quiz"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo",
+          "mode": "list",
+          "cachedResultName": "Partner Certification",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 347336210,
+          "mode": "list",
+          "cachedResultName": "Quiz Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit#gid=347336210"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q1",
+              "displayName": "Q1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q2",
+              "displayName": "Q2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q3",
+              "displayName": "Q3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q4",
+              "displayName": "Q4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q5",
+              "displayName": "Q5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Passed",
+              "displayName": "Passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "46f64bc4-c340-46f8-8267-b2fcd6dac75e",
+      "name": "Log quiz answers",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "lYeKfHTdGn6feOrZ",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/lYeKfHTdGn6feOrZ",
+          "cachedResultName": "Partner Cert – 4 Certification"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('Score quiz').item.json.Email }}"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1792,
+        0
+      ],
+      "id": "cb9887c8-559d-42c1-84e3-22ad32c391fd",
+      "name": "Call 'Partner Cert – 4 Certification'"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Score quiz').item.json.Email }}",
+        "subject": "=Your quiz result: {{ $('Score quiz').item.json.Score }}%",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Name || 'there' }}, \n\nYour score on the n8n partner certification quiz: {{ $('Score quiz').item.json.Score }}%. \nThe pass mark is 80%.  {{ $('Score quiz').item.json.Passed === 'Yes' ? 'Congratulations, you passed the quiz! Your next step is the practical exercise: ' + $vars.PRACTICAL_LINK : (3 - (Number($('Find candidate').item.json['Quiz Attempts'] || 0) + 1) > 0 ? 'You did not pass this time. You have ' + (3 - (Number($('Find candidate').item.json['Quiz Attempts'] || 0) + 1)) + ' attempt(s) left: ' + $vars.QUIZ_LINK + '. Tip: review the n8n Academy courses before your next attempt.' : 'You did not pass and have used all 3 attempts. Please contact the Partner Enablement team to discuss next steps.') }}\n\nGood luck! \nThe Partner Enablement team\n\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1568,
+        0
+      ],
+      "id": "17837577-4f59-447a-9e15-8809690f5ebf",
+      "name": "Send quiz result",
+      "webhookId": "b5971c1d-71e3-488f-a98b-a76547e9a06d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ESxPrDFEOXVMuaWw",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Scenario quiz\nCode node scores 5 questions (pass mark 80%). Every answer is logged per question so the dashboard shows the most missed question. Ends by calling the certification sub-workflow.",
+        "height": 128,
+        "width": 704,
+        "color": "#1A0D59"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -304
+      ],
+      "id": "685f27f9-cd72-4014-a917-224501c15b73",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo",
+          "mode": "list",
+          "cachedResultName": "Partner Certification",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Candidates",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $('Quiz form').item.json.Email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "57d16c75-67ba-4711-9fe6-cd0b015435a1",
+      "name": "Find candidate",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d0e8f534-b79d-4ae7-bceb-ec7e8d0df0f9",
+              "leftValue": "={{ Number($json['Quiz Attempts'] || 0) }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        640,
+        96
+      ],
+      "id": "2a495139-a3c6-471f-a7ce-73a0188563f3",
+      "name": "Attempts left?"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo",
+          "mode": "list",
+          "cachedResultName": "Partner Certification",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Candidates",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Score quiz').item.json.Email }}",
+            "Quiz Score": "={{ $('Score quiz').item.json.Score }}",
+            "Quiz Passed": "={{ $('Score quiz').item.json.Passed }}",
+            "Quiz Attempts": "={{ Number($('Find candidate').item.json['Quiz Attempts'] || 0) + 1 }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Enrolled At",
+              "displayName": "Enrolled At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quiz Score",
+              "displayName": "Quiz Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quiz Passed",
+              "displayName": "Quiz Passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Practical Score",
+              "displayName": "Practical Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Practical Result",
+              "displayName": "Practical Result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Certified",
+              "displayName": "Certified",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Certified At",
+              "displayName": "Certified At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Days To Certify",
+              "displayName": "Days To Certify",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quiz Attempts",
+              "displayName": "Quiz Attempts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "4b90a98a-c127-4f83-8c5b-c2660295a589",
+      "name": "Update candidate",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Quiz form').item.json.Email }}",
+        "subject": "Your n8n partner certification quiz",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Name || 'there' }},  \n\nYou have already used all 3 attempts for the certification quiz, so this submission was not scored.  \n\nPlease contact the Partner Enablement team to discuss next steps.  \nBest regards, n8n Partner Enablement",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        944,
+        144
+      ],
+      "id": "b6b658d9-97c3-42ad-9305-2a2a7c67d87f",
+      "name": "No attempts left",
+      "webhookId": "b95775d2-967e-4d6b-8b53-a7dad5381081",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ESxPrDFEOXVMuaWw",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cf34838a-7b52-4da1-aacd-65481c5ae595",
+              "leftValue": "={{ $json['Quiz Passed'] }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "bb7a16fd-fa45-42f9-9e39-1e8da7886ed4",
+      "name": "Already passed?"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Quiz form').item.json.Email }}",
+        "subject": "You have already passed the quiz",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Name || 'there' }},\n\nYou have already passed the certification quiz, so there is no need to take it again.\n\n{{ $json['Practical Result'] === 'Pass' ? 'You have also passed the practical exercise.' : 'Your next step is the practical exercise: ' + $vars.PRACTICAL_LINK }}\n\nBest regards,\nn8n Partner Enablement",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        -160
+      ],
+      "id": "cb1b4ac5-ae40-4f29-8804-6db747c0ede4",
+      "name": "Quiz already passed",
+      "webhookId": "febeb7f1-8ba6-4391-ad56-7d97f8a66baa",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ESxPrDFEOXVMuaWw",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Quiz form": {
+      "main": [
+        [
+          {
+            "node": "Find candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score quiz": {
+      "main": [
+        [
+          {
+            "node": "Log quiz answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log quiz answers": {
+      "main": [
+        [
+          {
+            "node": "Update candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send quiz result": {
+      "main": [
+        [
+          {
+            "node": "Call 'Partner Cert – 4 Certification'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find candidate": {
+      "main": [
+        [
+          {
+            "node": "Already passed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempts left?": {
+      "main": [
+        [
+          {
+            "node": "Score quiz",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No attempts left",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update candidate": {
+      "main": [
+        [
+          {
+            "node": "Send quiz result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already passed?": {
+      "main": [
+        [
+          {
+            "node": "Quiz already passed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attempts left?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "txMchIDNnCch999j",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timeSavedPerExecution": 5
+  },
+  "versionId": "e4a87b04-64d1-4c0a-8f42-f216cdc5cfa5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f55e9a439dd547a90a4557175dda27cb4298efd93bdeb288df28061c85398992"
+  },
+  "nodeGroups": [],
+  "id": "lrEIW3balJjv6AWw",
+  "tags": []
+}
