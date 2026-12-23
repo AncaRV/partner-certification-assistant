@@ -14,7 +14,7 @@
     },
     {
       "parameters": {
-        "sendTo": "anca.r.vircolici@gmail.com",
+        "sendTo": "partner1@example.com",
         "subject": "=n8n error in {{ $json.workflow.name }}",
         "emailType": "text",
         "message": "=Workflow: {{ $json.workflow.name }}\n\nFailed node: {{ $json.execution.lastNodeExecuted }}\n\nError: {{ $json.execution.error.message }}\n\nExecution: {{ $json.execution.url }}",
