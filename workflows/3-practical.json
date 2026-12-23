@@ -202,7 +202,7 @@
     {
       "parameters": {
         "operation": "sendAndWait",
-        "sendTo": "anca.r.vircolici@gmail.com",
+        "sendTo": "partner1@example.com",
         "subject": "=Review needed: {{ $json.Email }} scored {{ $json.Total }}/10",
         "message": "=A partner workflow needs your review.\n\nPartner: {{ $json.Email }}\nTotal score: {{ $json.Total }}/10 (pass mark 7, borderline 5-6)\n\nAI scores by criterion:\n- Trigger: {{ $('Grade with rubric').item.json.output.trigger.score }}/2 - {{ $('Grade with rubric').item.json.output.trigger.reason }}\n- Error handling: {{ $('Grade with rubric').item.json.output.error_handling.score }}/2 - {{ $('Grade with rubric').item.json.output.error_handling.reason }}\n- Credentials: {{ $('Grade with rubric').item.json.output.credentials.score }}/2 - {{ $('Grade with rubric').item.json.output.credentials.reason }}\n- Readability: {{ $('Grade with rubric').item.json.output.readability.score }}/2 - {{ $('Grade with rubric').item.json.output.readability.reason }}\n- Data validation: {{ $('Grade with rubric').item.json.output.data_validation.score }}/2 - {{ $('Grade with rubric').item.json.output.data_validation.reason }}\n\nAI feedback: {{ $json.Feedback }}\n\nWhat the partner says it does: {{ $('Practical form').item.json['Short description'] }}\n\nClick Pass if the partner should pass, or Fail if they should fail",
         "approvalOptions": {
