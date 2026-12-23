@@ -1,0 +1,356 @@
+{
+  "name": "Partner Cert – 1 Enrollment",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "n8n Partner Certification – Enrollment",
+        "formDescription": "Sign up to start your n8n partner certification path.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Role",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Forward Deployed Engineer"
+                  },
+                  {
+                    "option": "Deployment Strategist"
+                  },
+                  {
+                    "option": "Consultant"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bc2581af-f305-4780-bc3e-1efb54a21ad4",
+      "name": "On form submission",
+      "webhookId": "8daca965-7411-4dba-ad74-e371ef728100"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo",
+          "mode": "list",
+          "cachedResultName": "Partner Certification",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Candidates",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('On form submission').item.json.Email }}",
+            "Name": "={{ $('On form submission').item.json.Name }}",
+            "Company": "={{ $('On form submission').item.json.Company }}",
+            "Role": "={{ $('On form submission').item.json.Role }}",
+            "Enrolled At": "={{ $('Find existing').item.json['Enrolled At'] || $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Enrolled At",
+              "displayName": "Enrolled At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quiz Score",
+              "displayName": "Quiz Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quiz Passed",
+              "displayName": "Quiz Passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Practical Score",
+              "displayName": "Practical Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Practical Result",
+              "displayName": "Practical Result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Certified",
+              "displayName": "Certified",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Certified At",
+              "displayName": "Certified At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Days To Certify",
+              "displayName": "Days To Certify",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        0
+      ],
+      "id": "8a9f4c3e-b8c4-40a3-9be6-2b5b1adb4425",
+      "name": "Save candidate",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Your n8n partner certification path",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Name }},  \n\nWelcome to the n8n partner certification! \n\nYour path has 3 steps:  \n1. Learn: complete the Foundations courses in n8n Academy: https://learn.n8n.io \n2. Quiz: answer 5 scenario questions (pass mark 80%): {{ $vars.QUIZ_LINK }}\n3. Practical: upload one workflow you built: {{ $vars.PRACTICAL_LINK }} \n\nYou are certified when you pass both the quiz and the practical.  \n\nGood luck! \nThe Partner Enablement team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "8ec0cb52-01f3-4239-ac31-0d9cff2a0963",
+      "name": "Send a message",
+      "webhookId": "2127b371-6304-4af0-b5a8-1adb88ccce55",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ESxPrDFEOXVMuaWw",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Enrollment\nPartner fills in the form → saved to Candidates (matched on Email, so re-enrolling updates the row) → welcome email with the learning path and links to the quiz and practical.",
+        "height": 128,
+        "width": 592,
+        "color": "#1A0D59"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -160
+      ],
+      "id": "a698a1e8-0dca-4215-bf66-562ef87f1b96",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo",
+          "mode": "list",
+          "cachedResultName": "Partner Certification",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Candidates",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UBHshgBka4tyxMYU63O_vCVhN5VFybWMFF1SPKYfCZo/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $('On form submission').item.json.Email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5ec73786-64e5-4b3c-be38-9eb023311f2c",
+      "name": "Find existing",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "x9k5gklTDcQLcOvM",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Find existing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save candidate": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find existing": {
+      "main": [
+        [
+          {
+            "node": "Save candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "txMchIDNnCch999j",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timeSavedPerExecution": 5
+  },
+  "versionId": "a377686d-f8cd-479b-a6ed-8e87b21be56a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f55e9a439dd547a90a4557175dda27cb4298efd93bdeb288df28061c85398992"
+  },
+  "nodeGroups": [],
+  "id": "7dwk0bx3lK6YPHSX",
+  "tags": []
+}
